@@ -76,6 +76,7 @@ namespace experimental::execution
   struct BECAUSE_THERE_IS_NO_STATIC_THREAD_POOL_SCHEDULER_IN_THE_ENVIRONMENT;
   struct ADD_A_CONTINUES_ON_TRANSITION_TO_THE_STATIC_THREAD_POOL_SCHEDULER_BEFORE_THE_ITERATE_ALGORITHM;
 
+  STDEXEC_MODULE_EXPORT
   struct static_thread_pool;
 
   namespace _pool
@@ -1261,6 +1262,7 @@ namespace experimental::execution
 
   }  // namespace _pool
 
+  STDEXEC_MODULE_EXPORT
   struct static_thread_pool : _pool::_static_thread_pool
   {
     static_thread_pool() = default;

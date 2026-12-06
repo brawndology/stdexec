@@ -42,6 +42,7 @@ export module stdexec;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winclude-angled-in-module-purview"
 
+#include <exec/static_thread_pool.hpp>
 #include <stdexec/execution.hpp>
 
 #pragma clang diagnostic pop
