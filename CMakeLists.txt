@@ -183,7 +183,7 @@ else()
 endif()
 
 if(STDEXEC_BUILD_MODULES)
-  add_library(stdexec OBJECT)
+  add_library(stdexec STATIC)
   target_compile_definitions(stdexec PUBLIC STDEXEC_BUILD_MODULES=1)
 else()
   set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
@@ -721,9 +721,6 @@ if(STDEXEC_INSTALL)
       # I cargo-culted this modules-handling stuff from Beman
       FILE_SET CXX_MODULES
       DESTINATION "${CMAKE_INSTALL_DATADIR}/stdexec/modules"
-      CXX_MODULES_BMI
-      DESTINATION
-        ${CMAKE_INSTALL_DATADIR}/stdexec/bmi-${CMAKE_CXX_COMPILER_ID}_$<CONFIG>
       COMPONENT stdexec_Development)
   else()
     install(
