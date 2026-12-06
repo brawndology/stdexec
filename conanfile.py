@@ -19,12 +19,15 @@ class StdexecPackage(ConanFile):
         # Legacy name for backward compatibility. Use parallel_scheduler instead.
         "system_context": [True, False],
         "parallel_scheduler": [True, False],
+        "build_modules": [True, False],
     }
     default_options = {
         "system_context": False,
         "parallel_scheduler": False,
+        "build_modules": True,
     }
     exports_sources = (
+        "modules/*",
         "include/*",
         "src/*",
         "test/*",
@@ -37,7 +40,7 @@ class StdexecPackage(ConanFile):
     def configure(self):
         if self.options.system_context:
             self.options.parallel_scheduler = True
-        if self.options.parallel_scheduler:
+        if self.options.parallel_scheduler or self.options.build_modules:
             self.package_type = "static-library"
         else:
             self.package_type = "header-library"
