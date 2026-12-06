@@ -25,6 +25,9 @@ FetchContent_Declare(
   GIT_REPOSITORY https://github.com/dvyukov/relacy
   GIT_TAG master)
 
+if(POLICY CMP0169)
+  cmake_policy(SET CMP0169 OLD)
+endif()
 FetchContent_Populate(relacy)
 
 add_library(relacy INTERFACE)
