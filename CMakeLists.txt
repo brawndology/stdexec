@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.5.1)
+cmake_minimum_required(VERSION 3.25.0)
 
 set(ENV{SCCACHE_NO_DIST_COMPILE} "1")
 
