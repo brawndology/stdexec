@@ -1,11 +1,15 @@
-#include <stdexec/execution.hpp>
-
-#ifndef STDEXEC_TEST_PARALLEL_SCHEDULER
-#  include <exec/static_thread_pool.hpp>
+#ifdef STDEXEC_BUILD_MODULES
+#  include <cstdlib>
+import std;
+import stdexec;
+#else
+#  include <stdexec/execution.hpp>
+#  ifndef STDEXEC_TEST_PARALLEL_SCHEDULER
+#    include <exec/static_thread_pool.hpp>
+#  endif
+#  include <cstdlib>
+#  include <utility>
 #endif
-
-#include <cstdlib>
-#include <utility>
 
 int main()
 {
